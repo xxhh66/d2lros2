@@ -1,2 +1,5 @@
 ./build
 chapt1/build/
+chapt2_package/build/
+chapt2_package/install/
+chapt2_package/log/
