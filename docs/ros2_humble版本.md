@@ -257,6 +257,23 @@ ros2 run hello_c_node hello_c_node
 
 > 重点！！
 >
-> ros2 run 功能包名 功能包可执行文件名
+> ros2 run 功能包名 功能包可执行文件名。
 
-​        
+### 2.4 多功能包workspace
+
+```bash
+# 创建文件夹 &&　切换文件夹
+mkdir -p chapt2_ws/src
+cd chapt2_ws/src
+
+# 创建功能包
+
+# 编译、安装
+colcon build 
+source install/setup.bash
+
+# 运行
+ros2 run hello_node_pkg hello_node
+ros2 run hello_c_node hello_c_node
+```
+
