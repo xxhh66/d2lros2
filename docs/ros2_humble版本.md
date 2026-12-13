@@ -269,11 +269,13 @@ cd chapt2_ws/src
 # 创建功能包
 
 # 编译、安装
-colcon build 
+colcon build --packages-select hello_node_pkg
 source install/setup.bash
 
 # 运行
 ros2 run hello_node_pkg hello_node
 ros2 run hello_c_node hello_c_node
 ```
+
+### 2.5 面向对象编程
 

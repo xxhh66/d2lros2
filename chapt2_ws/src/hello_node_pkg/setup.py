@@ -24,7 +24,9 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'hello_node = hello_node_pkg.HelloNode:HelloNode'
+            'hello_node = hello_node_pkg.HelloNode:HelloNode',
+            'person_node = hello_node_pkg.person_node:main',
+            'write_node = hello_node_pkg.write_node:main',
         ],
     },
 )
