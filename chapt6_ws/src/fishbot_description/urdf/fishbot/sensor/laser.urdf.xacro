@@ -1,46 +1,66 @@
 <?xml version="1.0"?>
-<!-- FishBot 激光雷达宏：由支撑杆和雷达本体两个连杆组成。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <!-- xyz 为支撑杆相对于 base_link 的安装坐标。 -->
-  <xacro:macro name="laser_xacro" params="xyz">
-    <!-- 雷达支撑杆 -->
-    <link name="laser_cylinder_link">
-      <visual>
-        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
-        <geometry>
-          <cylinder radius="0.01" length="0.10"/>
-        </geometry>
-        <material name="black">
-          <color rgba="0.0 0.0 0.0 1.0"/>
-        </material>
-      </visual>
-    </link>
+   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/common_inertia.xacro" />
+    <xacro:macro name="laser_xacro" params="xyz">
+        <!-- ============雷达支撑杆================ -->
+        <link name="laser_cylinder_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <cylinder length="0.10" radius="0.01" />
+                </geometry>
+                <material name="black">
+                    <color rgba="0.0 0.0 0.0 0.8" />
+                </material>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <cylinder length="0.10" radius="0.01" />
+                </geometry>
+                <material name="black">
+                    <color rgba="0.0 0.0 0.0 0.8" />
+                </material>
+            </collision>
+            <xacro:cylinder_inertia m="0.01" r="0.01" h="0.10" />
+        </link>
 
-    <!-- 雷达本体 -->
-    <link name="laser_link">
-      <visual>
-        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
-        <geometry>
-          <cylinder radius="0.02" length="0.02"/>
-        </geometry>
-        <material name="black">
-          <color rgba="0.0 0.0 0.0 1.0"/>
-        </material>
-      </visual>
-    </link>
 
-    <!-- 雷达装在支撑杆顶端 -->
-    <joint name="laser_joint" type="fixed">
-      <parent link="laser_cylinder_link"/>
-      <child link="laser_link"/>
-      <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
-    </joint>
 
-    <!-- 支撑杆装到身体上，位置由 xyz 参数决定 -->
-    <joint name="laser_cylinder_joint" type="fixed">
-      <parent link="base_link"/>
-      <child link="laser_cylinder_link"/>
-      <origin xyz="${xyz}" rpy="0.0 0.0 0.0"/>
-    </joint>
-  </xacro:macro>
+        <joint name="laser_cylinder_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="laser_cylinder_link" />
+            <origin xyz="${xyz}" />
+        </joint>
+        <!-- ============雷达================ -->
+        <link name="laser_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <cylinder length="0.02" radius="0.02" />
+                </geometry>
+                <material name="black">
+                    <color rgba="0.0 0.0 0.0 0.8" />
+                </material>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <cylinder length="0.02" radius="0.02" />
+                </geometry>
+                <material name="black">
+                    <color rgba="0.0 0.0 0.0 0.8" />
+                </material>
+            </collision>
+            <xacro:cylinder_inertia m="0.03" r="0.02" h="0.02" />
+        </link>
+
+        <joint name="laser_joint" type="fixed">
+            <parent link="laser_cylinder_link" />
+            <child link="laser_link" />
+            <origin xyz="0 0 0.05" />
+        </joint>
+
+    </xacro:macro>
+
 </robot>

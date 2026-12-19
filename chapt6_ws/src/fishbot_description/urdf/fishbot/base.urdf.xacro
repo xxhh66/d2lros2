@@ -5,7 +5,7 @@
   由顶层文件 fishbot.urdf.xacro 通过 <xacro:base_xacro .../> 调用。
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-
+  <xacro:include filename="$(find fishbot_description)/urdf/fishbot/common_inertia.xacro"/>
   <!--
     宏定义：base_xacro
     参数：
@@ -19,6 +19,7 @@
 
     <!-- 机器人本体连杆：一个圆柱体，作为机身外形 -->
     <link name="base_link">
+      <!-- 可视化属性 -->
       <visual>
         <!-- 视觉原点：相对于 base_link 坐标系无平移、无旋转 -->
         <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
@@ -31,6 +32,22 @@
           <color rgba="1.0 1.0 1.0 0.5"/>
         </material>
       </visual>
+
+      <collision>
+        <!-- 视觉原点：相对于 base_link 坐标系无平移、无旋转 -->
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <geometry>
+          <!-- 圆柱几何体：半径和高度由宏参数传入（表达式求值） -->
+          <cylinder radius="${radius}" length="${length}"/>
+        </geometry>
+        <!-- 材质：白色半透明 -->
+        <material name="white">
+          <color rgba="1.0 1.0 1.0 0.5"/>
+        </material>
+      </collision>
+
+      <!-- 质量属性 -->
+      <xacro:cylinder_inertia m="1.0" r="${radius}" h="${length}"/>
     </link>
 
     <!--

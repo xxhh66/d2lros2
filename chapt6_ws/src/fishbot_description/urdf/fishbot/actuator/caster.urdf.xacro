@@ -2,9 +2,11 @@
 
 <!-- FishBot 支撑球轮宏：生成固定在机身上的被动支撑球。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/common_inertia.xacro"/>
     <!-- caster_name 区分前后支撑轮，xyz 为相对于机身的安装位置。 -->
     <xacro:macro name="caster_xacro" params="caster_name xyz">
         <link name="${caster_name}_link">
+            <!-- 可视化属性 -->        
             <visual>
                 <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
                 <geometry>
@@ -14,6 +16,18 @@
                     <color rgba="1.0 1.0 0.0 0.8"/>
                 </material>
             </visual>
+            <!-- 碰撞属性 -->
+            <collision>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <geometry>
+                    <sphere radius="0.016"/>
+                </geometry>
+                <material name="yellow">
+                    <color rgba="1.0 1.0 0.0 0.8"/>
+                </material>                
+            </collision>
+            <xacro:sphere_inertia m="0.01" r="0.016" />
+
         </link>
 
     <joint name="${caster_name}_joint" type="fixed">

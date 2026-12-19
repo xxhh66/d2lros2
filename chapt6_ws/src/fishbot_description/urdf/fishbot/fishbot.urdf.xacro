@@ -14,7 +14,7 @@
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/actuator/caster.urdf.xacro"/>
 
   <!-- xyz 均为相对于 base_link 的安装坐标。 -->
-  <xacro:base_xacro  length="0.12" radius="0.10"/>
+  <xacro:base_xacro length="0.12" radius="0.1" />
   <xacro:imu_xacro    xyz="0.0 0.0 0.02"/>
   <xacro:camera_xacro xyz="0.10 0.0 0.075"/>
   <xacro:laser_xacro  xyz="0.0 0.0 0.10"/>

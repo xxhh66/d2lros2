@@ -2,9 +2,11 @@
 
 <!-- FishBot 主动轮宏：每次调用生成一个轮子连杆及旋转关节。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/common_inertia.xacro"/>
     <!-- wheel_name 区分左右轮，xyz 为轮子相对于机身的安装位置。 -->
     <xacro:macro name="wheel_xacro" params="wheel_name xyz">
         <link name="${wheel_name}_link">
+            <!-- 可视化属性 -->        
             <visual>
                 <!-- 将圆柱轴线绕 X轴旋转，使轮子沿 Y轴方向安装。 -->
                 <origin xyz="0.0 0.0 0.0" rpy="1.57079 0.0 0.0"/>
@@ -15,6 +17,20 @@
                     <color rgba="1.0 1.0 0.0 0.8"/>
                 </material>
             </visual>
+            <!-- 碰撞属性 -->
+            <collision>
+                <!-- 将圆柱轴线绕 X轴旋转，使轮子沿 Y轴方向安装。 -->
+                <origin xyz="0.0 0.0 0.0" rpy="1.57079 0.0 0.0"/>
+                <geometry>
+                    <cylinder radius="0.032" length="0.04"/>
+                </geometry>
+                <material name="yellow">
+                    <color rgba="1.0 1.0 0.0 0.8"/>
+                </material>                
+            </collision>
+
+            <!-- 质量属性 -->
+            <xacro:cylinder_inertia m="0.1" h="0.04" r="0.032"/>
         </link>
 
     <!-- continuous 关节绕 Y轴无限旋转，适用于主动轮。 -->
