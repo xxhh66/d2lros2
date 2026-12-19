@@ -5,10 +5,12 @@ from ament_index_python.packages import get_package_share_directory
 
 
 def generate_launch_description():
-    # 1. 获取功能包安装后的 share 目录
+    # 获取功能包安装后位于 install/share 下的资源目录。
+    # 后续配置文件和 URDF 路径都基于该目录构造。
     urdf_package_path = get_package_share_directory('fishbot_description')
 
-    # 2. 拼接 URDF 与 RViz 配置文件的绝对路径
+    # 拼接默认模型文件和 RViz 配置文件的绝路径。
+    # 第一行保留为示例：可切换为简单的 first_robot 模型。
     # default_urdf_path = os.path.join(
     #     urdf_package_path, 'urdf', 'first_robot.xacro')
     default_urdf_path = os.path.join(

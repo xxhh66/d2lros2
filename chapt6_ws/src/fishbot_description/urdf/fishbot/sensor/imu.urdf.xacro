@@ -1,5 +1,7 @@
 <?xml version="1.0"?>
+<!-- FishBot IMU 传感器宏：使用立方体近似传感器外形。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- xyz 为 IMU 相对于 base_link 的安装坐标。 -->
   <xacro:macro name="imu_xacro" params="xyz">
     <link name="imu_link">
       <visual>

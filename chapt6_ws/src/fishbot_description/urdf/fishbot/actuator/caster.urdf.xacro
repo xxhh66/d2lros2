@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
 
+<!-- FishBot 支撑球轮宏：生成固定在机身上的被动支撑球。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- caster_name 区分前后支撑轮，xyz 为相对于机身的安装位置。 -->
     <xacro:macro name="caster_xacro" params="caster_name xyz">
         <link name="${caster_name}_link">
             <visual>

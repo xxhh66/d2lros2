@@ -1,5 +1,7 @@
 <?xml version="1.0"?>
+<!-- FishBot 激光雷达宏：由支撑杆和雷达本体两个连杆组成。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- xyz 为支撑杆相对于 base_link 的安装坐标。 -->
   <xacro:macro name="laser_xacro" params="xyz">
     <!-- 雷达支撑杆 -->
     <link name="laser_cylinder_link">

@@ -1,5 +1,7 @@
 <?xml version="1.0"?>
+<!-- FishBot 基座机身宏；供顶层 fishbot.urdf.xacro 文件调用。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- length 为机身高度，radius 为圆柱半径，单位均为米。 -->
   <xacro:macro name="base_xacro" params="length radius">
     <link name="base_link">
       <visual>

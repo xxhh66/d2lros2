@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
 
+<!-- Xacro 版第一机器人示例：使用宏复用机身和多个 IMU 的定义。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="first_robot">
-<!--==== 定义机器人身体 base_link ====-->
+<!-- 定义机身宏：length 为高度，radius 为半径，单位均为米。 -->
 <xacro:macro name="base_link" params="length radius">
     <link name="base_link">
         <visual>
@@ -16,7 +17,7 @@
     </link>
 </xacro:macro>
 
-<!--==== 宏声明 IMU部件+关节 ====-->
+<!-- 定义 IMU 宏：imu_name 决定连杆和关节名称，xyz 决定安装位置。 -->
 <xacro:macro name="imu_link" params="imu_name xyz">
 <link name = "${imu_name}_link">
     <visual>
@@ -38,7 +39,7 @@
 
 </xacro:macro>
 
-<!--==== 宏调用 ====-->
+<!-- 调用宏生成机身，以及位于机身上下方的两个 IMU。 -->
 <xacro:base_link length="0.12" radius="0.1"/>
 <xacro:imu_link imu_name="imu_up" xyz="0.0 0.0 0.03"/>
 <xacro:imu_link imu_name="imu_down" xyz="0.0 0.0 -0.03"/>

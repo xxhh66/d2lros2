@@ -1,26 +1,27 @@
 <?xml version="1.0"?>
+<!-- FishBot 顶层模型：集中引入各部件，并通过宏完成整机组装。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fishbot">
 
-  <!-- 基础部分 -->
+  <!-- 引入机身宏定义。 -->
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/base.urdf.xacro"/>
 
-  <!-- 传感器部分 -->
+  <!-- 引入传感器宏：IMU、相机和二维激光雷达。 -->
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensor/imu.urdf.xacro"/>
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensor/camera.urdf.xacro"/>
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensor/laser.urdf.xacro"/>
-  <!--执行部分-->
+  <!-- 引入执行部件宏：主动轮和支撑球轮。 -->
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/actuator/wheel.urdf.xacro"/>
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/actuator/caster.urdf.xacro"/>
 
-  <!-- 调用宏：生成身体 + IMU + 相机 + 雷达，xyz 为相对 base_link 的安装位置 -->
+  <!-- xyz 均为相对于 base_link 的安装坐标。 -->
   <xacro:base_xacro  length="0.12" radius="0.10"/>
   <xacro:imu_xacro    xyz="0.0 0.0 0.02"/>
   <xacro:camera_xacro xyz="0.10 0.0 0.075"/>
   <xacro:laser_xacro  xyz="0.0 0.0 0.10"/>
-  <!-- 轮子部分 -->
+  <!-- 左右主动轮：左右对称安装，continuous 关节允许无限旋转。 -->
   <xacro:wheel_xacro wheel_name="left_wheel" xyz="0.0 0.10 -0.06" />
   <xacro:wheel_xacro wheel_name="right_wheel" xyz="0.0 -0.10 -0.06" />
-  <!-- 支撑轮 -->
+  <!-- 前后支撑球轮固定于机身，用于支撑和辅助行驶。 -->
   <xacro:caster_xacro caster_name="front_wheel" xyz="0.08 0.0 -0.076" />
   <xacro:caster_xacro caster_name="back_wheel" xyz="-0.08 0.0 -0.076" />
 

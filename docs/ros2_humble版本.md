@@ -349,3 +349,9 @@ ros-$ROS_DISTRO-joint-state-publisher
 ```
 > `ros-$ROS_DISTRO-robot-state-publisher`功能：发布机器人的整体状态（TF 坐标变换）它读取机器人的 URDF 模型文件，然后把机器人各个部件（连杆、关节、传感器等）之间的坐标变换（TF）发布到 /tf 和 /tf_static
 > `ros-$ROS_DISTRO-joint-state-publisher`功能：发布关节状态（Joint State）;它负责生成关节的位置/速度/力数据，发布到 /joint_states 话题。robot_state_publisher 订阅这个话题，才知道每个关节转了多少度，进而计算 TF。
+
+
+
+### 6.2
+
+ 

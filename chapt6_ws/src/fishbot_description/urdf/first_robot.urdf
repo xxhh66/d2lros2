@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- 第一版 FishBot URDF：直接描述机身和固定在机身上的 IMU。 -->
 <robot name="fishbot">
-    <!-- 机器人身体部分 -->
+    <!-- 基座机身刚体：圆柱半径 0.1 m，长度 0.2 m。 -->
     <link name="base_link">
         <visual>        
-            <!-- 沿着自己几何中心的偏移量和旋转量 -->
+            <!-- visual 的 origin 表示几何体相对于 link 坐标系的位姿。 -->
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
             <geometry>
-                <!-- 圆柱体 半径0.1m，高度0.2m -->
+                <!-- length 沿局部 Z轴，radius 为圆柱半径。 -->
                 <cylinder radius="0.1" length="0.2"/>
             </geometry>
+            <!-- RGBA 最后一项为透明度，0 为透明，1 为不透明。 -->
             <material name="white">
                 <color rgba="1.0 1.0 1.0 0.5"/>
             </material>
         </visual>   
     </link>
+
+    <!-- IMU 刚体：用 2 cm 正方体近似传感器外形。 -->
     <link name="imu_link">
         <visual>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
@@ -27,10 +31,11 @@
         </visual>
     </link>
 
-    <!-- 机器人关节部分 -->
-     <joint name="imu_joint" type="fixed">
+    <!-- fixed 关节表示 IMU 与机身刚性连接，不允许相对运动。 -->
+    <joint name="imu_joint" type="fixed">
         <parent link="base_link"/>
         <child link="imu_link"/>
+        <!-- 相对于 base_link 位于 Z 正方向 0.03 m 处。 -->
         <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
-     </joint>
+    </joint>
 </robot>
