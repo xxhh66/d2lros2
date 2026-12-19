@@ -279,3 +279,73 @@ ros2 run hello_c_node hello_c_node
 
 ### 2.5 面向对象编程
 
+> 继承
+
+```python
+# chapt2_ws/src/hello_node_pkg/hello_node_pkg/person_node
+import rclpy
+from rclpy.node import Node
+
+class PersonNode(Node):
+    def __init__(self,node_name:str,name_value:str,age_value:int)->None:
+        print("PersonNode __init__")
+        super().__init__(node_name)
+        self.name = name_value
+        self.age = age_value
+
+    def eat(self,food_name:str):
+        """方法：吃东西
+
+        Args:
+            food_name : 食物名字
+        """
+        self.get_logger().info(f"{self.name} ,{self.age}岁，爱吃 {food_name}。")
+
+def main():
+    rclpy.init()
+    node = PersonNode("person_node","法外狂徒张三",18)
+    node.eat("麻辣烫")
+    rclpy.spin(node)
+    rclpy.shutdown(node)
+```
+
+```python
+# chapt2_ws/src/hello_node_pkg/hello_node_pkg/write_node.py
+from .person_node import PersonNode
+import rclpy
+from rclpy.node import Node
+class WriterNode(PersonNode):
+    def __init__(self,node_name:str,name_value:str,age_value:int,book:str)->None:
+        print("WriterNode __init__")
+        super().__init__(node_name,name_value,age_value)
+        self.book = book
+
+def main():
+    rclpy.init()
+    node = WriterNode("writer_node","法外狂徒张三",18,"西游记")
+    node.eat("麻辣烫+1")
+    rclpy.spin(node)
+    rclpy.shutdown(node)
+```
+
+```bash
+#  编译
+colcon build --packages-select hello_node_pkg
+# 添加环境
+source install/setup.bash
+# 测试
+ros2 run hello_node_pkg person_node 
+ros2 run hello_node_pkg write_node 
+```
+
+
+
+## 6. 仿真
+### 6.1 Rviz
+
+```bash
+ros-$ROS_DISTRO-robot-state-publisher
+ros-$ROS_DISTRO-joint-state-publisher
+```
+> `ros-$ROS_DISTRO-robot-state-publisher`功能：发布机器人的整体状态（TF 坐标变换）它读取机器人的 URDF 模型文件，然后把机器人各个部件（连杆、关节、传感器等）之间的坐标变换（TF）发布到 /tf 和 /tf_static
+> `ros-$ROS_DISTRO-joint-state-publisher`功能：发布关节状态（Joint State）;它负责生成关节的位置/速度/力数据，发布到 /joint_states 话题。robot_state_publisher 订阅这个话题，才知道每个关节转了多少度，进而计算 TF。

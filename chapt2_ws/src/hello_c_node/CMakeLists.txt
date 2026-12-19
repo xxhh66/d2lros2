@@ -13,8 +13,12 @@ find_package(rclcpp REQUIRED)
 # find_package(<dependency> REQUIRED)
 
 add_executable(hello_c_node src/hello_c_node.cpp)
+add_executable(person_node src/person_node.cpp)
+
 ament_target_dependencies(hello_c_node rclcpp)
-install(TARGETS hello_c_node
+ament_target_dependencies(person_node rclcpp)
+
+install(TARGETS hello_c_node person_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
