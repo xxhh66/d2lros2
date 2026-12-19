@@ -1,18 +1,55 @@
 <?xml version="1.0"?>
-<!-- FishBot 基座机身宏；供顶层 fishbot.urdf.xacro 文件调用。 -->
+<!--
+  FishBot 基座机身宏定义文件。
+  本文件只定义宏（base_xacro），不直接生成机器人描述；
+  由顶层文件 fishbot.urdf.xacro 通过 <xacro:base_xacro .../> 调用。
+-->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <!-- length 为机身高度，radius 为圆柱半径，单位均为米。 -->
+
+  <!--
+    宏定义：base_xacro
+    参数：
+      length —— 机身圆柱高度，单位：米
+      radius —— 机身圆柱半径，单位：米
+  -->
   <xacro:macro name="base_xacro" params="length radius">
+
+    <!-- 地面投影参考系（无几何体），用于表示机器人在世界坐标中的位置 -->
+    <link name="base_footprint" />
+
+    <!-- 机器人本体连杆：一个圆柱体，作为机身外形 -->
     <link name="base_link">
       <visual>
+        <!-- 视觉原点：相对于 base_link 坐标系无平移、无旋转 -->
         <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
         <geometry>
+          <!-- 圆柱几何体：半径和高度由宏参数传入（表达式求值） -->
           <cylinder radius="${radius}" length="${length}"/>
         </geometry>
+        <!-- 材质：白色半透明 -->
         <material name="white">
           <color rgba="1.0 1.0 1.0 0.5"/>
         </material>
       </visual>
     </link>
+
+    <!--
+      固定关节：把 base_link 连接到 base_footprint
+      类型 fixed 表示两连杆间无相对运动
+    -->
+    <joint name="joint_name" type="fixed">
+      <parent link="base_footprint"/>   <!-- 父连杆 -->
+      <child link="base_link"/>         <!-- 子连杆 -->
+      <!--
+        关节原点：
+          xyz 中 z = length/2 + 0.032 - 0.001
+          含义：将机身中心抬高到 base_footprint 之上，
+                使圆柱底面离地约 0.031m（预留轮子/支撑高度）
+          rpy 全为 0：无旋转
+      -->
+      <origin xyz="0.0 0.0 ${length/2.0 + 0.032 - 0.001}" rpy="0.0 0.0 0.0"/>
+    </joint>
+
   </xacro:macro>
+
 </robot>
