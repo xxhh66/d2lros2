@@ -33,14 +33,23 @@
             <xacro:cylinder_inertia m="0.1" h="0.04" r="0.032"/>
         </link>
 
-    <!-- continuous 关节绕 Y轴无限旋转，适用于主动轮。 -->
-    <joint name="${wheel_name}_joint" type="continuous">
-        <parent link="base_link"/>
-        <child link="${wheel_name}_link"/>
-        <origin xyz="${xyz}" rpy="0.0 0.0 0.0"/>
-        <axis xyz="0.0 1.0 0.0"/>
-        
-    </joint>
+        <!-- continuous 关节绕 Y轴无限旋转，适用于主动轮。 -->
+        <joint name="${wheel_name}_joint" type="continuous">
+            <parent link="base_link"/>
+            <child link="${wheel_name}_link"/>
+            <origin xyz="${xyz}" rpy="0.0 0.0 0.0"/>
+            <axis xyz="0.0 1.0 0.0"/>
+            
+        </joint>
+
+        <!-- gazebo参数设置 -->
+        <gazebo reference="${wheel_name}_link">
+            <mu1 value="20.0" />
+            <mu2 value="20.0" />
+            <kp value="1000000000.0" />
+            <kd value="1.0" />
+            <material>Gazebo/ZincYellow </material>
+        </gazebo> 
     </xacro:macro>
     
 </robot>
