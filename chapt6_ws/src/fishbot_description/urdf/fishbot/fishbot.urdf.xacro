@@ -12,8 +12,15 @@
   <!-- 引入执行部件宏：主动轮和支撑球轮。 -->
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/actuator/wheel.urdf.xacro"/>
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/actuator/caster.urdf.xacro"/>
-  <!-- 引入插件 -->
+  <!-- 引入控制插件 -->
   <xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_control_plugin.xacro"/>
+  <!-- 引入传感器插件 -->
+  <!-- <xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_sensor_plugin.xacro" /> -->
+  <xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_sensor_plugin.xacro">
+  </xacro:include >
+  <!-- <xacro:gazebo_control_plugin /> -->
+  <xacro:include filename="$(find fishbot_description)/urdf/fishbot/fishbot.ros2_control.xacro" />
+  
 
   <!-- xyz 均为相对于 base_link 的安装坐标。 -->
   <xacro:base_xacro length="0.12" radius="0.1" />
@@ -28,4 +35,7 @@
   <xacro:caster_xacro caster_name="back_wheel" xyz="-0.08 0.0 -0.076" />
 
   <xacro:gazebo_control_plugin />
+  <xacro:gazebo_sensor_plugin />
+  <xacro:fishbot_ros2_control />
+  
 </robot>
