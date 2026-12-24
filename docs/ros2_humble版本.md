@@ -341,9 +341,13 @@ ros2 run hello_node_pkg write_node
 
 
 ## 6. 仿真
-### 6.1 Rviz
+### 6.1 `Rviz`
 
 ```bash
+# 查看系统版本
+echo $ROS_DISTRO
+humble
+# 安装 机器人状态和关节状态
 ros-$ROS_DISTRO-robot-state-publisher
 ros-$ROS_DISTRO-joint-state-publisher
 ```
@@ -352,6 +356,222 @@ ros-$ROS_DISTRO-joint-state-publisher
 
 
 
-### 6.2
+### 6.2 `URDF`创建机器人
 
- 
+urdf使用xml（Extensible Markup Language，可扩展标记语言）描述机器人的几何结构、传感器、执行器等信息；
+
+```xml
+<!-- <? 解析器指令 -->
+<!-- 声明版本号xml version="1.0" -->
+<!-- 声明文件字符编码 encoding="utf-8"-->
+<?xml version="1.0" ?>
+<!-- 第一版 FishBot URDF：直接描述机身和固定在机身上的 IMU。 -->
+<robot name="fishbot">
+    <!-- 基座机身刚体：圆柱半径 0.1 m，长度 0.2 m。 -->
+    <link name="base_link">
+    </link>
+</robot>
+```
+
+①创建`fishbot_description`功能包
+
+```bash
+# 创建文件夹
+mkdir -p chapt6_ws/src
+# 切换文件夹
+cd chapt6_ws/src
+# 创建ros2 功能包 
+ros2 pkg create fishbot_description --build-type ament_cmake --license Apache-2.0
+```
+
+② 创建机器人`first_reboot.urdf`
+
+```bash
+# 切换文件夹
+cd chapt6_ws/src/fishbot_description
+# 创建urdf文件夹
+mkdir urdf
+# 创建机器人文件.urdf
+touch first_reboot.urdf
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 第一版 FishBot URDF：直接描述机身和固定在机身上的 IMU。 -->
+<robot name="fishbot">
+    <!-- 基座机身刚体：圆柱半径 0.1 m，长度 0.2 m。 -->
+    <link name="base_link">
+        <visual>        
+            <!-- visual 的 origin 表示几何体相对于 link 坐标系的位姿。 -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <!-- length 沿局部 Z轴，radius 为圆柱半径。 -->
+                <cylinder radius="0.1" length="0.2"/>
+            </geometry>
+            <!-- RGBA 最后一项为透明度，0 为透明，1 为不透明。 -->
+            <material name="white">
+                <color rgba="1.0 1.0 1.0 0.5"/>
+            </material>
+        </visual>   
+    </link>
+
+    <!-- IMU 刚体：用 2 cm 正方体近似传感器外形。 -->
+    <link name="imu_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.02 0.02 0.02"/>
+            </geometry>
+
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+        </visual>
+    </link>
+
+    <!-- fixed 关节表示 IMU 与机身刚性连接，不允许相对运动。 -->
+    <joint name="imu_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="imu_link"/>
+        <!-- 相对于 base_link 位于 Z 正方向 0.03 m 处。 -->
+        <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
+    </joint>
+</robot>
+```
+
+```bash
+cd chapt6_ws/src/fishbot_description/urdf
+urdf_to_graphviz first_robot.urdf
+```
+
+ <img src="assets/image-20261224214903503.png" alt="image-20261224214903503" style="zoom:80%;" />
+
+### 6.3 `RViz`显示机器人
+
+```bash
+# ctrl+shift+T 打开控制台
+rviz2
+
+# 打开可视化节点
+rqt
+# 节点
+/robot_state_publisher
+/joint_state_publisher
+
+# 安装 机器人状态和关节状态
+ros-$ROS_DISTRO-robot-state-publisher
+ros-$ROS_DISTRO-joint-state-publisher
+
+# 创建launch 文件夹
+cd chapt6_ws/src/fishbot_description
+mkdir launch 
+touch display_robot.launch.py
+
+```
+
+![image-20261224215312387](assets/image-20261224215312387.png)
+
+![image-20261224215712296](assets/image-20261224215712296.png)![image-20261224215813506](assets/image-20261224215813506.png)
+
+```bash
+# 文件结构
+fishbot_description/
+├── package.xml
+├── CMakeLists.txt
+├── urdf/
+│   └── first_robot.urdf          # 6.2.1 已写好的机器人模型
+├── launch/
+│   └── display_robot.launch.py   # 本节核心：一键启动
+└── config/
+    └── display_robot_model.rviz  # 在 RViz 里配置后“另存”生成，不手写
+
+# 编译
+# 1. 安装两个发布节点（若已装可跳过）
+sudo apt install ros-$ROS_DISTRO-robot-state-publisher
+sudo apt install ros-$ROS_DISTRO-joint-state-publisher
+
+# 2. 回到工作空间根目录编译
+cd chapt6_ws
+colcon build --packages-select fishbot_description
+source install/setup.bash
+
+# 3. 一键启动
+ros2 launch fishbot_description display_robot.launch.py
+```
+
+
+
+```python
+# display_robot.launch.py
+import os
+import launch
+import launch_ros
+from ament_index_python.packages import get_package_share_directory
+
+
+def generate_launch_description():
+    # 1. 获取功能包安装后的 share 目录
+    urdf_package_path = get_package_share_directory('fishbot_description')
+
+    # 2. 拼接 URDF 与 RViz 配置文件的绝对路径
+    default_urdf_path = os.path.join(
+        urdf_package_path, 'urdf', 'first_robot.urdf')
+    default_rviz_config_path = os.path.join(
+        urdf_package_path, 'config', 'display_robot_model.rviz')
+
+    # 3. 声明一个 model 参数，方便启动时替换 URDF 路径
+    action_declare_arg_mode_path = launch.actions.DeclareLaunchArgument(
+        name='model',
+        default_value=str(default_urdf_path),
+        description='加载的模型文件绝对路径'
+    )
+
+    # 4. 用 cat 读取 URDF 文件内容，再包装成参数值对象
+    #    robot_state_publisher 需要的是“URDF 内容”，不是文件路径
+    substitutions_command_result = launch.substitutions.Command(
+        ['cat ', launch.substitutions.LaunchConfiguration('model')])
+    robot_description_value = launch_ros.parameter_descriptions.ParameterValue(
+        substitutions_command_result, value_type=str)
+
+    # 5. 节点一：robot_state_publisher
+    #    读取 URDF，发布 /robot_description 话题和 /tf、/tf_static
+    action_robot_state_publisher = launch_ros.actions.Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        parameters=[{'robot_description': robot_description_value}]
+    )
+
+    # 6. 节点二：joint_state_publisher
+    #    发布 /joint_states（关节状态），供 robot_state_publisher 计算 TF
+    action_joint_state_publisher = launch_ros.actions.Node(
+        package='joint_state_publisher',
+        executable='joint_state_publisher'
+    )
+
+    # 7. 节点三：rviz2，用 -d 加载保存好的 RViz 配置
+    action_rviz_node = launch_ros.actions.Node(
+        package='rviz2',
+        executable='rviz2',
+        arguments=['-d', default_rviz_config_path]
+    )
+
+    # 8. 把所有动作组装成 LaunchDescription 返回
+    return launch.LaunchDescription([
+        action_declare_arg_mode_path,
+        action_robot_state_publisher,
+        action_joint_state_publisher,
+        action_rviz_node
+    ])
+
+```
+
+
+
+```cmake
+# 修改 cmake
+install(DIRECTORY launch urdf config
+  DESTINATION share/${PROJECT_NAME}
+)
+
+```
+
